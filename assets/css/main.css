@@ -323,6 +323,10 @@ article pre code {
 /* ============================================================
    RESPONSIVE — mobile adjustments
    ============================================================ */
+/* Narrow screens: a table wider than the column scrolls on its own, not the whole page. */
+@media (max-width: 640px) {
+  article table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
 @media (max-width: 520px) {
   .page { padding: var(--space-xl) 20px 80px; }
   .portrait { width: 110px; height: 110px; }
