@@ -151,13 +151,12 @@ article h1 {
 
 article figure { margin: 1.6em 0 2em; }
 article .cmp { margin: 1.6em 0 0.4em; }
-article .cmp-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-article .cmp-pick button { font: inherit; font-size: 0.8rem; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--faint);
+article .cmp-pick { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 10px 0; }
+article .cmp-pick button { font: inherit; font-size: 0.74rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--faint);
   background: none; color: var(--text); cursor: pointer; }
 article .cmp-pick button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-article .cmp-pick.compact { gap: 4px; justify-content: center; }
-article .cmp-pick.compact button { font-size: 0.74rem; padding: 2px 8px; }
-@media (min-width: 640px) { article .cmp-pick.compact { flex-wrap: nowrap; } }
+article .cmp-pick button:focus:not(:focus-visible) { outline: none; }
+@media (min-width: 640px) { article .cmp-pick { flex-wrap: nowrap; } }
 article .cmp-table { font-size: 0.8rem; font-variant-numeric: tabular-nums; }
 article .cmp-table th, article .cmp-table td { padding: 8px 6px; white-space: nowrap; }
 article .cmp-table td:first-child { white-space: normal; }
@@ -180,6 +179,10 @@ article figure > svg { margin: 0 auto 0.6em !important; }
 article figure > svg.fig-head { margin-bottom: 0 !important; }   /* legend / title rows sitting right on top of a video */
 article figcaption, article .caption { font-size: 0.85rem; line-height: 1.45; color: var(--text); text-wrap: pretty; }   /* no one-word last lines */
 article .caption { margin: 0.6em 0 2em; }
+article .draft-note { font-size: 0.85rem; color: var(--faint); border-left: 2px solid var(--faint); padding-left: 0.8em; margin: -0.6em 0 2em; }
+.posts .draft { font-size: 0.75em; color: var(--faint); font-style: italic; margin-left: 0.3em; }
+article details { margin: 1.6em 0; }
+article summary { cursor: pointer; font-weight: 600; }
 
 article h2, .section-label {
   font-size: 24px;
