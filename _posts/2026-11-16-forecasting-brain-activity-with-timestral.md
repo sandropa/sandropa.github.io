@@ -2,7 +2,7 @@
 title: Forecasting Brain Activity with Timestral
 date: 2026-11-16
 status: draft
-description: A pretrained time-series model, with no training on brain data, forecasts single neurons in the zebrafish brain better than the best published model on ZAPBench.
+description: A pretrained time-series model learns a zebrafish brain recording in context, with no change to its weights, and forecasts single neurons better than the best published model on ZAPBench.
 ---
 {% assign repo = "https://github.com/sandropa/forecasting-neural-activity" %}
 
@@ -14,8 +14,12 @@ total. The task is to forecast the next 32 frames, about 29 seconds, for every n
 
 I used Timestral-209M, a pretrained forecasting model from Mistral AI. It is a patch-based transformer that attends
 both across time and across the variables of a multivariate series. Most of its training data was synthetic time
-series. Its forecasts have a lower average error than every published model on the benchmark, including a UNet that
-was trained on the full 3D video of the brain. The benchmark has two settings, and the result holds in both. With
+series.
+
+I never change its weights. Timestral learns about the recording in context. Before each forecast, it sees a stretch
+of the training recording in its input, as a language model sees examples in its prompt. With this in-context
+learning, its forecasts have a lower average error than every published model on the benchmark, including a UNet
+that was trained on the full 3D video of the brain. The benchmark has two settings, and the result holds in both. With
 four minutes of history, the error is 1.8% lower than the UNet's. With four seconds of history, it is 1.2% lower.
 
 A main advantage of Timestral is that its forecasts are probabilistic. For every step ahead, it predicts a set of
@@ -89,11 +93,13 @@ over the two-hour recording. The bands mark the nine stimulus conditions, in ord
 turning, position, open loop, rotation and dark.</figcaption>
 </figure>
 
-### Training prompt
+### In-context learning
 
-The published models learned from the training data. Timestral can use that data too, without training, if the data
-is part of its input. So I put a prompt in front of the benchmark's context: the last 768 training frames of the same
-stimulus condition. Between the prompt and the context there are 32 missing frames. This gap is as long as the
+The published models learned from the training data by updating their weights. Timestral can learn from the same
+data in context. When training data is part of its input, its forecast adapts to that data, and its weights stay
+fixed. This is in-context learning, the same idea as giving a language model examples in its prompt. So I put a
+prompt in front of the benchmark's context. The prompt is the last 768 training frames of the same stimulus
+condition. Between the prompt and the context there are 32 missing frames. This gap is as long as the
 forecast. It keeps the model from reading the prompt and the context as one continuous stretch.
 
 The method does not use condition labels. It recognises the condition from brain activity. It compares the PCA
@@ -137,15 +143,16 @@ period.</figcaption>
 
 ## Results
 
+I chose all settings on the validation data, never on the test data. Then I drew 1,000 new test neurons for each
+setting and scored every 8th test window. Running Timestral on all 71,721 neurons and all windows would take weeks on
+a laptop GPU. The published models released their test forecasts, so every model is scored on exactly the same
+neurons and moments. The UNet released three training seeds, and TSMixer, Time-Mix and TiDE one each. Each seed is
+scored on its own and the errors are averaged, as in the benchmark. The 95% intervals come from 10,000 bootstrap
+resamples of the neurons.
+
 ### Long context (256 frames)
 
-I scored the method on 1,000 random neurons that were not used for any choice of the method, on every 8th test
-window. Running Timestral on all 71,721 neurons and all windows would take weeks on a laptop GPU. The published
-models released their test forecasts, so every model is scored on exactly the same neurons and moments. Some models
-released several training seeds. For these, each seed is scored on its own and the errors are averaged, as in the
-benchmark.
-
-Table&nbsp;1 shows the result. Our forecast has the lowest error at every distance ahead. On average, its error is
+The neurons are a random sample. Table&nbsp;1 shows the result. Our forecast has the lowest error at every distance ahead. On average, its error is
 1.8% below the UNet's. The 95% bootstrap interval over neurons is 1.4% to 2.2%. Our forecast is better than the
 UNet's for 68% of the neurons, and in all nine conditions (Figure&nbsp;5 and Table&nbsp;2). On taxis, the held-out
 condition, its error is 2.8% lower.
@@ -247,8 +254,9 @@ neither is.</figcaption>
     <b>return</b> median and intervals from (<i>q</i>₁ + <i>q</i>₂) / 2   <span class="c">quantiles averaged</span></pre>
 </div>
 
-I scored this on 1,000 new neurons, 100 from each tenth of the neurons by difficulty. I fixed all settings
-beforehand, on 10 development neurons and validation data. Table&nbsp;3 shows the result. On average, our error is
+The test neurons are 100 from each tenth of the neurons by difficulty, measured as the error of a simple forecast
+(the mean of the last 4 frames) on training data. The settings were chosen on 10 development neurons and the
+validation data. Table&nbsp;3 shows the result. On average, our error is
 1.2% below the UNet's, with a 95% interval of 0.7% to 1.6%. On taxis it is 1.6% lower. Our forecast is better than
 the UNet's in six of the nine conditions, and worse in gain, turning and rotation. The UNet is better for the first
 5 seconds, and our forecast is better after that (Figure&nbsp;8). Each prompt alone does worse than the UNet. Only
@@ -349,30 +357,6 @@ fine-tuning can help there.
 The [GitHub repository]({{ repo }}) has all the code. It downloads the data and the released forecasts, runs both
 settings and prints the tables in this post. The four-minute setting takes about 17 hours on a laptop GPU (Apple M5
 Pro), and the four-second setting about 3 hours.
-
-<details>
-<summary>More details</summary>
-
-<p><b>Protocol.</b> All settings were chosen on the validation data, never on the test data. With four minutes of
-history, these were the number of components (48) and the prompt length (768). With four seconds of history, they
-were the two prompts, their lengths, the number of retrieved moments and the averaging. The test neurons were drawn
-after these choices and were not used before. With four seconds of history, they were drawn evenly from ten groups
-of neurons by difficulty, measured as the error of a simple forecast (the mean of the last 4 frames) on training
-data. Published models are scored with their released test forecasts: the
-UNet with its three seeds, and TSMixer, Time-Mix and TiDE with one seed each. The 95% intervals come from 10,000
-bootstrap resamples of the neurons.</p>
-
-<p><b>A lesson from validation.</b> With four seconds of history, the retrieval prompt scored better than the
-condition prompt on validation. On the test neurons, the order flipped. The average of the two was the best on
-both.</p>
-
-<p><b>What did not help.</b> Fine-tuning Timestral on the training data, with four minutes of history, did not beat
-the prompt. A prompt with all training frames of the condition did not beat the last 768 frames. Raw neighbouring
-neurons as extra inputs did not replace the PCA components. For retrieval, measuring similarity on each neuron's own
-trace, on DMD modes or on velocities did not beat plain PCA scores, and neither did shorter or more numerous
-retrieved moments. Forecasting cluster centres to speed up whole-brain forecasts was much worse than forecasting each
-neuron.</p>
-</details>
 
 ## References
 
