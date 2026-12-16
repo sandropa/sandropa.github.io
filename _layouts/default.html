@@ -68,5 +68,8 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
   onload="renderMathInElement(document.body);"></script>
 {% endif %}
+{% if jekyll.environment == 'production' %}
+<script data-goatcounter="https://sandropa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+{% endif %}
 </body>
 </html>

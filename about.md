@@ -9,14 +9,14 @@ permalink: /
   <p>Hello, my name is Sandro Paradžik. I am interested in AI/ML and Data Science, and more broadly, I love building things. In mathematics, I especially enjoy combinatorics, probability, and statistics.</p>
   <p>I studied Computer Science in Sarajevo. I currently work as a Data Scientist at <a href="https://lebesgue.io" target="_blank">Lebesgue</a>, based in Zagreb. Before that, I did internships in AI/ML, including a research internship at the Max Planck Institute in Tübingen. I also teach students preparing for math competitions, and I find that work deeply rewarding.</p>
   <p>Here I share thoughts on math, AI, and tech. You can also find some of my photography on this website.</p>
-  <p>I am always happy to hear from people. Feel free to reach out at <a href="mailto:sandropa@pm.me">sandropa@pm.me</a>.</p>
+  <p>I am always happy to hear from people. Feel free to reach out at <a href="mailto:sandropa@pm.me" data-goatcounter-click="click-email" data-goatcounter-title="Email">sandropa@pm.me</a>.</p>
 </div>
 
 <ul class="links">
-  <li><a href="mailto:sandropa@pm.me">email</a></li>
-  <li><a href="https://github.com/sandropa" target="_blank">github</a></li>
-  <li><a href="https://www.linkedin.com/in/sandropa" target="_blank">linkedin</a></li>
-  <li><a href="/cv_sandro.pdf" target="_blank">cv</a></li>
+  <li><a href="mailto:sandropa@pm.me" data-goatcounter-click="click-email" data-goatcounter-title="Email">email</a></li>
+  <li><a href="https://github.com/sandropa" target="_blank" data-goatcounter-click="click-github">github</a></li>
+  <li><a href="https://www.linkedin.com/in/sandropa" target="_blank" data-goatcounter-click="click-linkedin">linkedin</a></li>
+  <li><a href="/cv_sandro.pdf" target="_blank" data-goatcounter-click="click-cv">cv</a></li>
   <!-- <li><a href="https://world.hey.com/sandropa" target="_blank">hey world</a></li> -->
 </ul>
 
