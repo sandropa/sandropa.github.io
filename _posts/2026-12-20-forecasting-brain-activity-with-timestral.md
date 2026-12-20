@@ -1,7 +1,6 @@
 ---
 title: Forecasting Brain Activity with Timestral
-date: 2026-11-16
-status: draft
+date: 2026-12-20
 description: Forecasting 29 seconds of activity in individual zebrafish neurons with Timestral-209M. An evaluation of forecast error and prediction intervals on ZAPBench.
 ---
 {% assign repo = "https://github.com/sandropa/forecasting-neural-activity" %}
