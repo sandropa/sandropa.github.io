@@ -26,7 +26,7 @@ permalink: /
   {% for post in site.posts %}
   <li>
     <time>{{ post.date | date: "%B %-d, %Y" }}</time>
-    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.status == "draft" %} <span class="draft">draft</span>{% endif %}
+    <span class="post-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.status == "draft" %} <span class="draft">draft</span>{% endif %}</span>
   </li>
   {% endfor %}
 </ul>
