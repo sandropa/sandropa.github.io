@@ -6,18 +6,16 @@ description: Forecasting 29 seconds of activity in individual zebrafish neurons 
 ---
 {% assign repo = "https://github.com/sandropa/forecasting-neural-activity" %}
 
-[ZAPBench](https://arxiv.org/abs/2503.02618) is a two-hour optical recording of 71,721 neurons firing simultaneously across the brain of a larval zebrafish. The task is to predict the next 29 seconds of activity for each neuron given either four minutes or four seconds of recent whole-brain history.
-
-I evaluated Mistral AI's pretrained time series model, Timestral-209M, on both settings with frozen weights. For each target neuron, the model received the neuron's recent activity, a low-dimensional summary of activity across all 71,721 neurons, and an earlier example segment from the training split.
-
-On test samples of 1,000 neurons per setting, Timestral outperformed the strongest published baseline, a 3D UNet trained on volumetric brain video. Mean absolute error (MAE) fell by 1.8% relative to the UNet with four minutes of history and by 1.2% with four seconds. Timestral also outputs quantile forecasts. Its central 90% prediction intervals covered 90.9% of recorded values in the four-minute setting and 91.2% in the four-second setting.
-
-Figure 1 shows one 29-second forecast from the four-minute setting for neuron 40296 during the held-out *taxis* condition. Recorded activity sits near 0.25 at the forecast origin (frame 3380), stays flat for about six seconds, climbs past 1.0, and turns down at the end of the window. Timestral's median follows the delayed rise and late drop, with its 50% and 90% intervals bracketing the trace. The baselines each miss part of the curve: Time-Mix climbs high enough but drops too early, while the remaining models, especially the UNet, underestimate the peak. This single window shows a wider gap between models than the 1,000-neuron average in Table 1.
+[ZAPBench](https://arxiv.org/abs/2503.02618) is a two-hour optical recording of 71,721 neurons firing simultaneously across the brain of a larval zebrafish, where the task is to predict the next 29 seconds of activity from either four minutes or four seconds of recent whole-brain history. I evaluated Mistral AI's pretrained time series model, Timestral-209M, on both settings with frozen weights, feeding each target neuron its recent trace, a low-dimensional whole-brain summary, and an earlier example segment from the training split.
 
 <figure>
 {% include figures/timestral-fig1.svg %}
 <figcaption><b>Figure 1.</b> A 29-second forecast for neuron 40296 during taxis using four minutes of history. The dotted line marks frame 3380. Black is recorded activity, blue is the Timestral median (labelled "ours") with 50% and 90% intervals, and the other lines are the published baselines.</figcaption>
 </figure>
+
+Figure 1 shows one 29-second forecast from the four-minute setting for neuron 40296 during the held-out *taxis* condition. Recorded activity sits near 0.25 at the forecast origin (frame 3380), stays flat for about six seconds, climbs past 1.0, and turns down at the end of the window. Timestral's median follows the delayed rise and late drop, with its 50% and 90% intervals bracketing the trace. The baselines each miss part of the curve: Time-Mix climbs high enough but drops too early, while the remaining models, especially the UNet, underestimate the peak.
+
+This single window shows a wider gap between models than the 1,000-neuron average in Table 1. Across test samples of 1,000 neurons per setting, Timestral outperformed the strongest published baseline, a 3D UNet trained on volumetric brain video: mean absolute error (MAE) fell by 1.8% relative to the UNet with four minutes of history and by 1.2% with four seconds. Timestral also outputs quantile forecasts, and its central 90% prediction intervals covered 90.9% of recorded values in the four-minute setting and 91.2% in the four-second setting.
 
 ## Recording and benchmark split
 
